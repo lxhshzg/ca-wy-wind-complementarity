@@ -4,13 +4,13 @@ Xinhao Li · EN.530.637 Energy Meteorology · Fall 2026
 
 Combining three California and three Wyoming wind plants reduced the standard deviation of hourly modeled capacity factor by **17.7%** relative to a perfectly correlated benchmark in 2019 (ERA5). The combined series varied less than Wyoming’s and more than California’s. The hourly relationship changed direction between winter and summer.
 
-[Final analysis notebook](Final_Analysis.ipynb) · [Results](results/) · [Figures](figures/) · [Checklist](CHECKLIST.md)
+
 
 ## Research question
 
 Do the two groups peak at different hours, and does combining their output smooth hourly fluctuations? I expected larger differences in peak timing to correspond to stronger smoothing. The seasonal comparisons test that expectation.
 
-![Four seasonal profiles with peak hours marked for California and Wyoming](figures/01_diurnal.png)
+
 
 ## Daily timing and hourly output
 
@@ -25,7 +25,6 @@ The dots mark each group's peak in its mean 24-hour profile. The gap is the shor
 
 Winter had the widest peak separation, yet spring had the largest seasonal reduction in standard deviation (20.6% versus 18.0% in winter). Removing the daily cycle barely changed the winter correlation. Peak timing alone explains little of the winter relationship.
 
-[Hourly scatter plot](figures/02_hourly.png) · [Seasonal correlations](figures/03_seasonal_r.png) · [Peak times](results/seasonal_timing.csv) · [Hourly profiles in fractions](results/diurnal_CF.csv)
 
 ## How much did combining the groups help?
 
@@ -33,7 +32,7 @@ Across 8,760 ERA5 hours, the Pearson correlation was −0.103. The standard devi
 
 The benchmark holds the two group standard deviations fixed and assumes a correlation of +1. For equal weights, its standard deviation is B = (SD_CA + SD_WY) / 2. The reduction is 100 × (1 − SD_combined / B). All calculations use unrounded sample standard deviations. Even positive correlations below +1 can yield a reduction.
 
-![Annual ERA5 standard deviations and benchmark](figures/04_variability.png)
+
 
 ## Model sensitivity
 
@@ -47,7 +46,7 @@ All three models use the same 8,731 hours here. HRRR lacked valid coverage for 2
 
 HRRR had the largest percentage reduction and the highest combined standard deviation. Its benchmark was also higher. The range in California mean capacity factors shows why model choice matters. These estimates describe six plants in one year. Assessing grid reliability would also require demand and transmission data.
 
-[Model comparison figure](figures/05_models.png) · [Annual and seasonal statistics](results/ERA5_variability.csv) · [Model statistics](results/model_comparison.csv)
+
 
 ## Data and methods
 
@@ -61,7 +60,7 @@ HRRR had the largest percentage reduction and the highest combined standard devi
 
 The notebook aligns the six records by GMT (UTC), checks duplicate hours and excludes incomplete pairs and capacity factors outside [0, 1]. All seasons use months within calendar year 2019.
 
-[Plant coverage](results/coverage.csv) · [Hours excluded from the model comparison](results/excluded_hours.csv)
+
 
 ## Reproduce the results
 

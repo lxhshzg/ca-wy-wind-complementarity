@@ -1,23 +1,14 @@
-# Project Checklist
+# Reproduction checklist
 
-This project asks whether selected wind plants in California and Wyoming have different daily patterns and whether combining their output reduces variability.
+Run [Final_Analysis.ipynb](Final_Analysis.ipynb) with the six original files in `2019 data/`. See the [README](README.md) for setup.
 
-## GitHub Check
+- [x] Match six plant records on the 2019 UTC clock.
+- [x] Verify 8,760 complete ERA5 hours and 8,731 shared model hours.
+- [x] Calculate seasonal peaks, circular peak gaps and correlations before and after removing the daily profiles.
+- [x] Compare equal-weight standard deviations with a perfectly correlated benchmark.
+- [x] Compare ERA5, MERRA-2 and HRRR on identical hours.
+- [x] Export five figures and six tables.
 
-- [x] Add the research question and PLUSWIND download link to the README.
-- [x] Prepare the [six-plant notebook](01_hourly_comparison.ipynb) and run it with the six 2019 PLUSWIND files.
-- [ ] Update the files in the GitHub repository and check that the notebook opens.
-- [ ] Submit the repository URL on Canvas.
+## Possible extensions
 
-## Running the Notebook
-
-Open `01_hourly_comparison.ipynb` in Google Colab. Choose **Runtime → Run all** and select all six CSVs at the upload prompt. The first section of the notebook lists their plant IDs. Keep the filenames from PLUSWIND.
-
-For local Jupyter, put the files in `data/raw/`. The notebook uses pandas, NumPy, and matplotlib. Keep the original CSVs locally and use the official link in the README for access.
-
-## Next Steps
-
-1. Check which of the six plants have complete matching hours in 2018, 2020, and 2021.
-2. Compare the 24-hour patterns across seasons and check if the results repeat across years.
-3. Repeat the analysis with the HRRR estimates. Compare equal-weight results with an average weighted by rated plant capacity.
-4. Add the final figures and explain how much the selected plants complement each other.
+Test additional years, weight the plants by rated capacity and compare modeled estimates with metered generation.
